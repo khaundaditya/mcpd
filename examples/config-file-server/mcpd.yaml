@@ -1,0 +1,41 @@
+# mcpd configuration for config-file-server example
+#
+# Environment variables can be interpolated: ${VAR} or ${VAR:-default}
+# See configs/default.yaml for the full reference.
+
+server:
+  name: config-file-example
+  address: "${MCPD_ADDR:-:8080}"
+  shutdown_timeout: 10s
+  max_body_size: 2097152  # 2 MB
+
+transport:
+  type: http
+  path: /mcp
+  cors:
+    enabled: true
+    allowed_origins:
+      - "*"
+    allowed_methods: [GET, POST]
+    allowed_headers: [Content-Type, Mcp-Session-Id]
+    max_age: 3600
+
+logging:
+  level: "${MCPD_LOG_LEVEL:-debug}"
+  format: text     # human-readable for development
+  add_source: true
+
+metrics:
+  enabled: true
+  path: /metrics
+
+# Rate limiting — enabled, 120 requests per minute globally.
+rate_limit:
+  enabled: true
+  strategy: token_bucket
+  limits:
+    - name: global
+      scope: global
+      rate: 120
+      window: 1m
+      burst: 120

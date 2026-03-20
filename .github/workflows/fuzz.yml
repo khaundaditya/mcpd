@@ -1,0 +1,51 @@
+name: Fuzz
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Nightly at 02:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: "1.22"
+  FUZZ_TIME: "300s" # 5 minutes per target
+
+jobs:
+  fuzz:
+    name: Fuzz Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Find and run fuzz targets
+        run: |
+          set -e
+          FUZZ_TARGETS=$(grep -rn 'func Fuzz' --include='*_test.go' -l . || true)
+          if [ -z "$FUZZ_TARGETS" ]; then
+            echo "No fuzz targets found"
+            exit 0
+          fi
+
+          for file in $FUZZ_TARGETS; do
+            dir=$(dirname "$file")
+            funcs=$(grep -oP 'func (Fuzz\w+)' "$file" | awk '{print $2}')
+            for func in $funcs; do
+              echo "::group::Fuzzing $func in $dir"
+              go test -fuzz="^${func}$" -fuzztime=${{ env.FUZZ_TIME }} "$dir"
+              echo "::endgroup::"
+            done
+          done
+
+      - name: Upload crash artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-crashes
+          path: "**/testdata/fuzz/**/crash-*"
+          retention-days: 30

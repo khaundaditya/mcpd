@@ -1,0 +1,38 @@
+# Binaries
+bin/
+mcpd
+mcpd.exe
+
+# Test output
+coverage.out
+coverage.html
+bench-*.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+
+# Build
+dist/
+
+# Logs
+*.log
+
+# Private docs (not published)
+priv_docs/
+
+# Secrets (never commit)
+*.pem
+*.key
+.env
+.env.*

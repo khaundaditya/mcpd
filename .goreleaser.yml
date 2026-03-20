@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - id: mcpd
+    main: ./cmd/mcpd
+    binary: mcpd
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+      - configs/default.yaml
+
+checksum:
+  name_template: "checksums.txt"
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - "^docs:"
+      - "^chore:"
+      - "^ci:"
+      - "^test:"
+  groups:
+    - title: "Features"
+      regexp: '^feat(\(.+\))?:'
+      order: 0
+    - title: "Bug Fixes"
+      regexp: '^fix(\(.+\))?:'
+      order: 1
+    - title: "Security"
+      regexp: '^security(\(.+\))?:'
+      order: 2
+    - title: "Performance"
+      regexp: '^perf(\(.+\))?:'
+      order: 3
+    - title: "Others"
+      order: 999
+
+# Container images
+dockers:
+  - image_templates:
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
+    use: buildx
+    build_flag_templates:
+      - "--platform=linux/amd64"
+      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.source={{ .GitURL }}"
+      - "--label=org.opencontainers.image.created={{ .Date }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+    dockerfile: Dockerfile
+
+  - image_templates:
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
+    use: buildx
+    build_flag_templates:
+      - "--platform=linux/arm64"
+      - "--label=org.opencontainers.image.title={{ .ProjectName }}"
+      - "--label=org.opencontainers.image.version={{ .Version }}"
+      - "--label=org.opencontainers.image.source={{ .GitURL }}"
+      - "--label=org.opencontainers.image.created={{ .Date }}"
+      - "--label=org.opencontainers.image.revision={{ .FullCommit }}"
+    dockerfile: Dockerfile
+    goarch: arm64
+
+docker_manifests:
+  - name_template: "ghcr.io/mcp-framework/mcpd:{{ .Version }}"
+    image_templates:
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
+  - name_template: "ghcr.io/mcp-framework/mcpd:latest"
+    image_templates:
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
+      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
+
+# Cosign signing
+signs:
+  - cmd: cosign
+    artifacts: checksum
+    output: true
+    args:
+      - sign-blob
+      - "--output-certificate=${certificate}"
+      - "--output-signature=${signature}"
+      - "${artifact}"
+      - "--yes"
+
+docker_signs:
+  - cmd: cosign
+    artifacts: manifests
+    output: true
+    args:
+      - sign
+      - "${artifact}"
+      - "--yes"
+
+# SBOM
+sboms:
+  - artifacts: archive
+    cmd: syft
+    args: ["${artifact}", "--output", "spdx-json=${document}"]
+    documents:
+      - "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}.sbom.json"
+
+release:
+  github:
+    owner: mcp-framework
+    name: mcpd
+  draft: false
+  prerelease: auto
+  name_template: "v{{ .Version }}"
+  footer: |
+    ## Verification
+
+    Verify checksums signature:
+    ```bash
+    cosign verify-blob --certificate checksums.txt.pem --signature checksums.txt.sig checksums.txt
+    ```
+
+    Verify container image:
+    ```bash
+    cosign verify ghcr.io/mcp-framework/mcpd:{{ .Version }}
+    ```

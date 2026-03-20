@@ -1,0 +1,244 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION_FILE: go.mod
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: ["1.24", "1.25"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Run tests
+        run: go test -race -coverprofile=coverage.out -covermode=atomic ./...
+
+      - name: Upload coverage
+        if: matrix.go-version == '1.25'
+        uses: codecov/codecov-action@v4
+        with:
+          files: coverage.out
+          fail_ci_if_error: false
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        goos: [linux, darwin, windows]
+        goarch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          go build -ldflags="-s -w" -o bin/mcpd ./cmd/mcpd
+
+  vet:
+    name: Vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: go vet
+        run: go vet ./...
+
+  vulncheck:
+    name: Vulnerability Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+
+      - name: Run govulncheck
+        run: govulncheck ./...
+
+  bench:
+    name: Benchmark Regression
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Install benchstat
+        run: go install golang.org/x/perf/cmd/benchstat@latest
+
+      - name: Benchmark (PR)
+        run: go test -bench=. -benchmem -count=6 -run='^$' ./... | tee bench-new.txt
+
+      - name: Checkout base branch
+        run: git checkout ${{ github.event.pull_request.base.sha }}
+
+      - name: Benchmark (base)
+        run: go test -bench=. -benchmem -count=6 -run='^$' ./... | tee bench-old.txt
+
+      - name: Compare benchmarks
+        run: |
+          git checkout ${{ github.event.pull_request.head.sha }}
+          benchstat bench-old.txt bench-new.txt | tee bench-diff.txt
+
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            bench-old.txt
+            bench-new.txt
+            bench-diff.txt
+          retention-days: 30
+
+      - name: Check for regressions
+        run: |
+          if grep -q '+Inf%' bench-diff.txt 2>/dev/null; then
+            echo "::warning::Benchmark regression detected — review bench-diff.txt"
+          fi
+
+  goleak:
+    name: Goroutine Leak Detection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Run tests with goroutine leak detection
+        run: go test -race -count=1 -v ./...
+
+  apidiff:
+    name: API Compatibility
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Install apidiff
+        run: go install golang.org/x/exp/cmd/apidiff@latest
+
+      - name: Export base branch API
+        run: |
+          git checkout ${{ github.event.pull_request.base.sha }}
+          for pkg in $(go list ./pkg/...); do
+            dir=$(echo "$pkg" | sed 's|.*/||')
+            apidiff -w "api-old-${dir}.txt" "$pkg" 2>/dev/null || true
+          done
+          git checkout ${{ github.event.pull_request.head.sha }}
+
+      - name: Export PR branch API
+        run: |
+          for pkg in $(go list ./pkg/...); do
+            dir=$(echo "$pkg" | sed 's|.*/||')
+            apidiff -w "api-new-${dir}.txt" "$pkg" 2>/dev/null || true
+          done
+
+      - name: Check for breaking changes
+        run: |
+          breaking=0
+          for old in api-old-*.txt; do
+            dir=$(echo "$old" | sed 's/api-old-//;s/\.txt//')
+            new="api-new-${dir}.txt"
+            if [ -f "$new" ]; then
+              result=$(apidiff -incompatible "$old" "$new" 2>/dev/null || true)
+              if [ -n "$result" ]; then
+                echo "::error::Breaking changes in pkg/${dir}:"
+                echo "$result"
+                breaking=1
+              fi
+            fi
+          done
+          if [ "$breaking" -eq 1 ]; then
+            echo "::error::Breaking API changes detected. See above for details."
+            exit 1
+          fi
+          echo "No breaking API changes detected."
+
+  memory-profile:
+    name: Memory Profile
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ env.GO_VERSION_FILE }}
+
+      - name: Run benchmarks with memory profiling
+        run: |
+          go test -bench=. -benchmem -memprofile=mem.prof -run='^$' ./pkg/protocol/ ./pkg/engine/ ./pkg/auth/ ./pkg/middleware/
+
+      - name: Analyze memory profile
+        run: |
+          go tool pprof -text -alloc_space mem.prof | head -40 | tee mem-report.txt
+
+      - name: Upload memory profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: memory-profile
+          path: |
+            mem.prof
+            mem-report.txt
+          retention-days: 14

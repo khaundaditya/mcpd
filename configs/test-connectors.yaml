@@ -1,0 +1,20 @@
+server:
+  name: mcpd
+  address: "127.0.0.1:9191"
+
+transport:
+  type: http
+  path: /mcp
+
+connectors:
+  entries:
+    - name: workspace
+      type: filesystem
+      root_dir: "."
+      read_only: true
+      allowed_extensions: [".go", ".md", ".yaml", ".yml", ".json"]
+      max_file_size: 1048576
+
+logging:
+  level: info
+  format: text

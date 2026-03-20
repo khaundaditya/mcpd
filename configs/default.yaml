@@ -1,0 +1,114 @@
+# mcpd server configuration — Reference Configuration
+# Copy this file to mcpd.yaml in the working directory and customize.
+# Environment variables can be used: ${VAR} or ${VAR:-default}
+# See docs/configuration.md for full reference.
+
+server:
+  # Server name returned in MCP initialize response
+  name: mcpd
+
+  # Address to listen on (host:port)
+  address: "${MCPD_ADDR:-:8080}"
+
+  # Graceful shutdown timeout — in-flight requests get this long to finish
+  shutdown_timeout: 30s
+
+  # HTTP read timeout (entire request)
+  read_timeout: 30s
+
+  # HTTP write timeout (0 = disabled, required for SSE streams)
+  write_timeout: 0s
+
+  # HTTP idle timeout for keep-alive connections
+  idle_timeout: 120s
+
+  # Maximum request body size in bytes (4MB)
+  max_body_size: 4194304
+
+# Transport configuration
+transport:
+  # Transport type: http, websocket, stdio
+  type: http
+
+  # MCP protocol endpoint path
+  path: "${MCPD_PATH:-/mcp}"
+
+  # TLS configuration (optional — use a reverse proxy in production)
+  tls:
+    enabled: false
+    cert_file: ""
+    key_file: ""
+    ca_file: ""           # For mTLS: CA certificate to verify clients
+    min_version: "1.2"    # Minimum TLS version: "1.2" or "1.3"
+    client_auth: "none"   # mTLS: "none", "request", "require"
+
+  # CORS configuration
+  cors:
+    enabled: true
+    allowed_origins:
+      - "*"
+    allowed_methods:
+      - GET
+      - POST
+    allowed_headers:
+      - Content-Type
+      - Authorization
+      - Mcp-Session-Id
+    max_age: 3600
+
+# Logging configuration
+logging:
+  # Log level: debug, info, warn, error
+  level: "${MCPD_LOG_LEVEL:-info}"
+
+  # Log format: json (structured, for production), text (human-readable, for dev)
+  format: json
+
+  # Include source file and line in log entries
+  add_source: false
+
+  # PII/secret redaction patterns (regex)
+  redact_patterns:
+    - "(?i)password[\"']?\\s*[:=]\\s*[\"'][^\"']*[\"']"
+    - "(?i)token[\"']?\\s*[:=]\\s*[\"'][^\"']*[\"']"
+    - "(?i)secret[\"']?\\s*[:=]\\s*[\"'][^\"']*[\"']"
+    - "(?i)api[_-]?key[\"']?\\s*[:=]\\s*[\"'][^\"']*[\"']"
+
+# Metrics configuration
+metrics:
+  enabled: true
+  path: /metrics
+  require_auth: false
+
+# Tool execution engine
+tools:
+  # Default timeout per tool execution
+  default_timeout: 30s
+
+  # Maximum concurrent tool executions (0 = unlimited)
+  max_concurrent: 0
+
+# ──────────────────────────────────────────────────
+# Phase 2 configuration (uncomment when ready)
+# ──────────────────────────────────────────────────
+
+# Authentication
+# auth:
+#   provider: apikey
+#   apikey:
+#     keys:
+#       - name: "default"
+#         key: "${MCPD_API_KEY}"
+
+# Authorization
+# authz:
+#   provider: rbac
+#   default_action: deny
+
+# Rate limiting
+# ratelimit:
+#   enabled: true
+#   strategy: token_bucket
+#   default:
+#     rate: 100
+#     burst: 200

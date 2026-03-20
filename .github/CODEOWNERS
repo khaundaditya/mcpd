@@ -1,0 +1,15 @@
+# Default owners for everything in the repo
+* @mcp-framework/maintainers
+
+# CI/CD
+/.github/ @mcp-framework/maintainers
+
+# Security-sensitive files
+/pkg/auth/ @mcp-framework/maintainers
+/pkg/authz/ @mcp-framework/maintainers
+/pkg/sandbox/ @mcp-framework/maintainers
+SECURITY.md @mcp-framework/maintainers
+
+# Documentation
+/docs/ @mcp-framework/maintainers
+README.md @mcp-framework/maintainers

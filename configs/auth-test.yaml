@@ -1,0 +1,39 @@
+server:
+  name: mcpd
+  address: ":8080"
+  shutdown_timeout: 30s
+  read_timeout: 30s
+  idle_timeout: 120s
+  max_body_size: 4194304
+
+transport:
+  type: http
+  path: /mcp
+  cors:
+    enabled: true
+    allowed_origins: ["*"]
+    allowed_methods: ["GET", "POST"]
+    allowed_headers: ["Content-Type", "Authorization", "Mcp-Session-Id", "X-API-Key"]
+    max_age: 3600
+
+auth:
+  enabled: true
+  skip_paths:
+    - /healthz
+    - /readyz
+    - /startupz
+    - /metrics
+  providers:
+    - type: apikey
+      api_keys:
+        - hash: "da742ddc966de5b072c3895a62ac263d1e349c600f9fa2d09c01a3b1739f1416"
+          subject: "test-user"
+          roles: ["admin"]
+
+logging:
+  level: debug
+  format: json
+
+metrics:
+  enabled: true
+  path: /metrics

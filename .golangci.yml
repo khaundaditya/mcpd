@@ -1,0 +1,53 @@
+linters:
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - gosimple
+    - ineffassign
+    - typecheck
+    - bodyclose
+    - gocritic
+    - goimports
+    - gosec
+    - misspell
+    - prealloc
+    - unconvert
+    - unparam
+    - revive
+
+linters-settings:
+  govet:
+    shadow: true
+  gocritic:
+    enabled-tags:
+      - diagnostic
+      - performance
+      - style
+  revive:
+    rules:
+      - name: exported
+        arguments:
+          - "checkPrivateReceivers"
+  gosec:
+    severity: medium
+    confidence: medium
+
+issues:
+  exclude-rules:
+    # Allow unused parameters in interface implementations
+    - linters:
+        - unparam
+      text: "always receives"
+    # Allow dot imports in test files
+    - path: _test\.go
+      linters:
+        - revive
+      text: "dot-imports"
+  max-issues-per-linter: 50
+  max-same-issues: 10
+
+run:
+  timeout: 5m
+  modules-download-mode: readonly

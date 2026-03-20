@@ -1,0 +1,46 @@
+# Build artifacts
+bin/
+*.exe
+coverage.out
+coverage.html
+bench-*.txt
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# CI/CD
+.github/
+
+# Documentation (not needed in image)
+docs/
+examples/
+design_doc.md
+IMPLEMENTATION_PLAN.md
+*.md
+!README.md
+
+# Test files
+*_test.go
+testdata/
+
+# Development
+.devcontainer/
+.goreleaser.yml
+docker-compose.yml
+Makefile
+.golangci.yml
+
+# Helm chart
+deploy/
