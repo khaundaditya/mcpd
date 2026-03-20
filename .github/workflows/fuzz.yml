@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  GO_VERSION: "1.22"
+  GO_VERSION: "1.23"
   FUZZ_TIME: "300s" # 5 minutes per target
 
 jobs:

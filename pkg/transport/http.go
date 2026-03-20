@@ -36,6 +36,8 @@ type HTTPTransport struct {
 
 	middleware []Middleware
 
+	listening chan struct{} // closed once addr is resolved and server accepts connections
+
 	// Probe callbacks — set by the server to reflect lifecycle state.
 	livenessCheck  func() bool
 	readinessCheck func() bool
@@ -124,6 +126,7 @@ func NewHTTPTransport(handler SessionHandler, opts ...HTTPOption) *HTTPTransport
 		readTimeout:     30 * time.Second,
 		idleTimeout:     120 * time.Second,
 		shutdownTimeout: 30 * time.Second,
+		listening:       make(chan struct{}),
 	}
 	for _, opt := range opts {
 		opt(t)
@@ -172,6 +175,7 @@ func (t *HTTPTransport) Start(ctx context.Context) error {
 	// Store the resolved address so Addr() returns the actual port when
 	// binding to ":0" (ephemeral port).
 	t.addr = ln.Addr().String()
+	close(t.listening)
 
 	slog.Info("HTTP transport listening", "addr", t.addr, "path", t.path)
 
@@ -407,7 +411,10 @@ func (t *HTTPTransport) getOrCreateSession(id string) *httpSession {
 
 // Addr returns the address the transport is listening on.
 // Only valid after Start has been called.
+// Addr returns the address the transport is listening on.
+// It blocks until Start has resolved the listen address.
 func (t *HTTPTransport) Addr() string {
+	<-t.listening
 	return t.addr
 }
 

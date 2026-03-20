@@ -30,6 +30,8 @@ type WSTransport struct {
 	shutdownTimeout time.Duration
 	maxMessageSize  int64
 
+	listening chan struct{} // closed once addr is resolved and server accepts connections
+
 	// baseCtx is the server-level context used for session lifecycles.
 	baseCtx context.Context
 
@@ -85,6 +87,7 @@ func NewWSTransport(handler SessionHandler, opts ...WSOption) *WSTransport {
 		handler:         handler,
 		shutdownTimeout: 30 * time.Second,
 		maxMessageSize:  4 * 1024 * 1024, // 4MB
+		listening:       make(chan struct{}),
 	}
 	for _, opt := range opts {
 		opt(t)
@@ -135,6 +138,7 @@ func (t *WSTransport) Start(ctx context.Context) error {
 
 	// Store the resolved address so Addr() works with ephemeral port (:0).
 	t.addr = ln.Addr().String()
+	close(t.listening)
 
 	slog.Info("WebSocket transport listening", "addr", t.addr, "path", t.path)
 
@@ -166,8 +170,9 @@ func (t *WSTransport) Close() error {
 }
 
 // Addr returns the address the transport is listening on.
-// Only valid after Start has been called.
+// It blocks until Start has resolved the listen address.
 func (t *WSTransport) Addr() string {
+	<-t.listening
 	return t.addr
 }
 
