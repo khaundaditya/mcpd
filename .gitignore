@@ -31,6 +31,9 @@ dist/
 # Private docs (not published)
 priv_docs/
 
+# Google Drive temp files
+.tmp.driveupload/
+
 # Secrets (never commit)
 *.pem
 *.key

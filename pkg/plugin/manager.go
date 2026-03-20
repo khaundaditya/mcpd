@@ -384,12 +384,13 @@ func (m *Manager) HealthCheck(ctx context.Context) map[string]error {
 // checks plugin health and logs warnings for unhealthy plugins.
 func (m *Manager) startHealthChecks() {
 	m.healthDone = make(chan struct{})
+	done := m.healthDone // capture locally to avoid racing with Close()
 	go func() {
 		ticker := time.NewTicker(m.healthInterval)
 		defer ticker.Stop()
 		for {
 			select {
-			case <-m.healthDone:
+			case <-done:
 				return
 			case <-ticker.C:
 				ctx, cancel := context.WithTimeout(context.Background(), m.healthInterval/2)
