@@ -1,9 +1,9 @@
 # mcpd — MCP Server Framework for Go
 
-[![CI](https://github.com/mcp-framework/mcpd/actions/workflows/ci.yml/badge.svg)](https://github.com/mcp-framework/mcpd/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/mcp-framework/mcpd/actions/workflows/codeql.yml/badge.svg)](https://github.com/mcp-framework/mcpd/actions/workflows/codeql.yml)
-[![Go Report Card](https://goreportcard.com/badge/github.com/mcp-framework/mcpd)](https://goreportcard.com/report/github.com/mcp-framework/mcpd)
-[![Go Reference](https://pkg.go.dev/badge/github.com/mcp-framework/mcpd.svg)](https://pkg.go.dev/github.com/mcp-framework/mcpd)
+[![CI](https://github.com/khaundaditya/mcpd/actions/workflows/ci.yml/badge.svg)](https://github.com/khaundaditya/mcpd/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/khaundaditya/mcpd/actions/workflows/codeql.yml/badge.svg)](https://github.com/khaundaditya/mcpd/actions/workflows/codeql.yml)
+[![Go Report Card](https://goreportcard.com/badge/github.com/khaundaditya/mcpd)](https://goreportcard.com/report/github.com/khaundaditya/mcpd)
+[![Go Reference](https://pkg.go.dev/badge/github.com/khaundaditya/mcpd.svg)](https://pkg.go.dev/github.com/khaundaditya/mcpd)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 A **production-grade Model Context Protocol (MCP) server framework** written in Go.
