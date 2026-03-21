@@ -23,8 +23,9 @@ type httpSession struct {
 	// sseEvents is used to push server-initiated messages to SSE streams
 	sseEvents chan any
 
-	closed chan struct{}
-	once   sync.Once
+	closed   chan struct{}
+	once     sync.Once
+	closedMu sync.RWMutex // guards send-after-close on incoming/sseEvents
 }
 
 func newHTTPSession(id string) *httpSession {
@@ -47,6 +48,9 @@ func (s *httpSession) ID() string { return s.id }
 // For request responses, it routes to the pending response channel.
 // For server-initiated messages, it queues them for SSE delivery.
 func (s *httpSession) Send(_ context.Context, msg any) error {
+	s.closedMu.RLock()
+	defer s.closedMu.RUnlock()
+
 	select {
 	case <-s.closed:
 		return fmt.Errorf("session closed")
@@ -106,6 +110,8 @@ func (s *httpSession) Receive(ctx context.Context) (protocol.Message, error) {
 // Close terminates the session.
 func (s *httpSession) Close() error {
 	s.once.Do(func() {
+		s.closedMu.Lock()
+		defer s.closedMu.Unlock()
 		close(s.closed)
 		close(s.incoming)
 		close(s.sseEvents)
@@ -115,6 +121,9 @@ func (s *httpSession) Close() error {
 
 // queueIncoming adds an incoming message to the session's receive queue.
 func (s *httpSession) queueIncoming(msg protocol.Message) {
+	s.closedMu.RLock()
+	defer s.closedMu.RUnlock()
+
 	select {
 	case s.incoming <- msg:
 	case <-s.closed:
