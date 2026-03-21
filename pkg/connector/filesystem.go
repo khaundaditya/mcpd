@@ -338,7 +338,7 @@ func (t *fsWriteTool) Execute(_ context.Context, args map[string]any) (*protocol
 		return engine.ErrorResult(fmt.Sprintf("create directory: %s", err)), nil
 	}
 
-	if err := os.WriteFile(abs, []byte(content), 0o644); err != nil {
+	if err := os.WriteFile(abs, []byte(content), 0o644); err != nil { //nolint:gosec // G306: 0644 is intentional for shared files
 		return engine.ErrorResult(err.Error()), nil
 	}
 

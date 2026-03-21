@@ -156,7 +156,7 @@ func defaultDeniedHandler(w http.ResponseWriter, _ *http.Request, _ *Result) {
 		},
 		"id": nil,
 	}
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 func identitySubject(id *auth.Identity) string {

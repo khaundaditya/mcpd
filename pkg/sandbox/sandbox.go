@@ -191,8 +191,7 @@ func (nc *NetworkChecker) CheckConnect(addr string) error {
 	// Check allowed ports.
 	if len(nc.policy.AllowedPorts) > 0 && portStr != "" {
 		port := 0
-		fmt.Sscanf(portStr, "%d", &port)
-		if port > 0 && !containsInt(nc.policy.AllowedPorts, port) {
+		if _, err := fmt.Sscanf(portStr, "%d", &port); err == nil && port > 0 && !containsInt(nc.policy.AllowedPorts, port) {
 			return &ViolationError{
 				Type:    ViolationNetwork,
 				Message: fmt.Sprintf("network access denied: port %d not in allowed list", port),

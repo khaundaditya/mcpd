@@ -180,7 +180,7 @@ func defaultUnauthorizedHandler(w http.ResponseWriter, _ *http.Request, _ error)
 		},
 		"id": nil,
 	}
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // RequireAuth returns middleware that requires a specific auth method.
@@ -204,7 +204,7 @@ func RequireAuth(method string) func(http.Handler) http.Handler {
 					},
 					"id": nil,
 				}
-				json.NewEncoder(w).Encode(resp)
+				_ = json.NewEncoder(w).Encode(resp)
 				return
 			}
 			next.ServeHTTP(w, r)

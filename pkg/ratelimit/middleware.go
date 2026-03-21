@@ -164,7 +164,7 @@ func defaultLimitedHandler(w http.ResponseWriter, _ *http.Request, result Result
 		},
 		"id": nil,
 	}
-	json.NewEncoder(w).Encode(resp)
+	_ = json.NewEncoder(w).Encode(resp)
 }
 
 // defaultKey derives a rate limit key from the request.

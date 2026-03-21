@@ -46,6 +46,23 @@ issues:
       linters:
         - revive
       text: "dot-imports"
+    # Don't enforce error checking in test files
+    - path: _test\.go
+      linters:
+        - errcheck
+    # Don't enforce strict file permissions in test files
+    - path: _test\.go
+      linters:
+        - gosec
+      text: "G306"
+    # Stuttering names are established public API — renaming would break consumers
+    - linters:
+        - revive
+      text: "stutters"
+    # Intentional bit-pattern casts for atomic float64 storage (not real overflows)
+    - linters:
+        - gosec
+      text: "G115"
   max-issues-per-linter: 50
   max-same-issues: 10
 

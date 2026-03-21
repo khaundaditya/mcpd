@@ -100,7 +100,7 @@ func computeBackoff(initial, max time.Duration, multiplier, jitterFrac float64, 
 	// Apply jitter: delay ± jitterFrac * delay
 	if jitterFrac > 0 {
 		jitter := delay * jitterFrac
-		delay = delay - jitter + rand.Float64()*2*jitter
+		delay = delay - jitter + rand.Float64()*2*jitter //nolint:gosec // G404: jitter doesn't need crypto/rand
 	}
 
 	if delay < 0 {

@@ -201,7 +201,7 @@ func (m *Metrics) Handler() http.Handler {
 		m.writeCounters(&b)
 		m.writeGauges(&b)
 		m.writeHistograms(&b)
-		w.Write([]byte(b.String()))
+		_, _ = w.Write([]byte(b.String()))
 	})
 }
 
