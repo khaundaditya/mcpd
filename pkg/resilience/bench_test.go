@@ -19,7 +19,7 @@ func BenchmarkCircuitBreaker_Execute_Closed(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		err := cb.Execute(func() error {
 			return nil
 		})
@@ -61,7 +61,7 @@ func BenchmarkCircuitBreaker_Execute_Open(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		err := cb.Execute(func() error { return nil })
 		if !errors.Is(err, ErrCircuitOpen) {
 			b.Fatalf("expected ErrCircuitOpen, got: %v", err)
@@ -77,7 +77,7 @@ func BenchmarkCircuitBreaker_State(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		s := cb.State()
 		if s != StateClosed {
 			b.Fatal("expected closed")

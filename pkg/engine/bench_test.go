@@ -36,7 +36,7 @@ func BenchmarkRegistry_Get(b *testing.B) {
 	}
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		t := reg.Get("tool-050")
 		if t == nil {
 			b.Fatal("tool not found")
@@ -51,7 +51,7 @@ func BenchmarkRegistry_List(b *testing.B) {
 	}
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		tools, _ := reg.List("", 0)
 		if len(tools) != 100 {
 			b.Fatalf("got %d tools, want 100", len(tools))
@@ -99,7 +99,7 @@ func BenchmarkExecutor_Execute(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		result, err := exec.Execute(ctx, "echo", args)
 		if err != nil {
 			b.Fatal(err)
@@ -136,7 +136,7 @@ func BenchmarkExecutor_Execute_Validation(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := exec.Execute(ctx, "calc", args)
 		if err != nil {
 			b.Fatal(err)
@@ -182,7 +182,7 @@ func BenchmarkExecutor_Execute_Parallel(b *testing.B) {
 
 func BenchmarkTextResult(b *testing.B) {
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		r := engine.TextResult("hello world benchmark result text")
 		if len(r.Content) != 1 {
 			b.Fatal("expected 1 content")

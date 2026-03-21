@@ -18,7 +18,7 @@ var benchNotificationJSON = []byte(`{"jsonrpc":"2.0","method":"notifications/ini
 func BenchmarkDecodeMessage_Request(b *testing.B) {
 	b.SetBytes(int64(len(benchRequestJSON)))
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		msg, err := DecodeMessage(benchRequestJSON)
 		if err != nil {
 			b.Fatal(err)
@@ -32,7 +32,7 @@ func BenchmarkDecodeMessage_Request(b *testing.B) {
 func BenchmarkDecodeMessage_Response(b *testing.B) {
 	b.SetBytes(int64(len(benchResponseJSON)))
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		msg, err := DecodeMessage(benchResponseJSON)
 		if err != nil {
 			b.Fatal(err)
@@ -46,7 +46,7 @@ func BenchmarkDecodeMessage_Response(b *testing.B) {
 func BenchmarkDecodeMessage_Error(b *testing.B) {
 	b.SetBytes(int64(len(benchErrorJSON)))
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		msg, err := DecodeMessage(benchErrorJSON)
 		if err != nil {
 			b.Fatal(err)
@@ -60,7 +60,7 @@ func BenchmarkDecodeMessage_Error(b *testing.B) {
 func BenchmarkDecodeMessage_Notification(b *testing.B) {
 	b.SetBytes(int64(len(benchNotificationJSON)))
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		msg, err := DecodeMessage(benchNotificationJSON)
 		if err != nil {
 			b.Fatal(err)
@@ -75,7 +75,7 @@ func BenchmarkNewRequest(b *testing.B) {
 	id := NewIntID(42)
 	params := map[string]any{"name": "echo", "arguments": map[string]any{"message": "hello"}}
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := NewRequest(id, "tools/call", params)
 		if err != nil {
 			b.Fatal(err)
@@ -89,7 +89,7 @@ func BenchmarkNewResponse(b *testing.B) {
 		Content: []Content{{Type: "text", Text: "echo: hello"}},
 	}
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := NewResponse(id, result)
 		if err != nil {
 			b.Fatal(err)
@@ -99,7 +99,7 @@ func BenchmarkNewResponse(b *testing.B) {
 
 func BenchmarkNewNotification(b *testing.B) {
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := NewNotification("notifications/initialized", nil)
 		if err != nil {
 			b.Fatal(err)
@@ -110,7 +110,7 @@ func BenchmarkNewNotification(b *testing.B) {
 func BenchmarkRequestID_Marshal(b *testing.B) {
 	id := NewIntID(42)
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := json.Marshal(id)
 		if err != nil {
 			b.Fatal(err)
@@ -121,7 +121,7 @@ func BenchmarkRequestID_Marshal(b *testing.B) {
 func BenchmarkRequestID_Unmarshal(b *testing.B) {
 	data := []byte(`42`)
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		var id RequestID
 		if err := json.Unmarshal(data, &id); err != nil {
 			b.Fatal(err)
@@ -151,7 +151,7 @@ func BenchmarkDecodeMessage_LargeParams(b *testing.B) {
 	msg := []byte(`{"jsonrpc":"2.0","id":99,"method":"tools/call","params":` + string(raw) + `}`)
 	b.SetBytes(int64(len(msg)))
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		_, err := DecodeMessage(msg)
 		if err != nil {
 			b.Fatal(err)

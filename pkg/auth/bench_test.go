@@ -29,7 +29,7 @@ func BenchmarkJWTProvider_Authenticate(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		identity, err := provider.Authenticate(ctx, creds)
 		if err != nil {
 			b.Fatal(err)
@@ -90,7 +90,7 @@ func BenchmarkAPIKeyProvider_Authenticate(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		identity, err := provider.Authenticate(ctx, creds)
 		if err != nil {
 			b.Fatal(err)

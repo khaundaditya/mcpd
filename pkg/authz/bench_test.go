@@ -30,7 +30,7 @@ func BenchmarkRBAC_Evaluate_Allow(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		result, err := engine.Evaluate(ctx, req)
 		if err != nil {
 			b.Fatal(err)
@@ -59,7 +59,7 @@ func BenchmarkRBAC_Evaluate_Deny(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		result, err := engine.Evaluate(ctx, req)
 		if err != nil {
 			b.Fatal(err)
@@ -91,7 +91,7 @@ func BenchmarkRBAC_Evaluate_SuperRole(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		result, err := engine.Evaluate(ctx, req)
 		if err != nil {
 			b.Fatal(err)
@@ -132,7 +132,7 @@ func BenchmarkRBAC_Evaluate_ManyRoles(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		result, err := engine.Evaluate(ctx, req)
 		if err != nil {
 			b.Fatal(err)

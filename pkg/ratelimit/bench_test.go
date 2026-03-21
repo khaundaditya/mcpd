@@ -25,7 +25,7 @@ func BenchmarkTokenBucket_Allow(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		tb.Allow(ctx, "bench-user")
 	}
 }
@@ -47,10 +47,8 @@ func BenchmarkTokenBucket_Allow_MultiKey(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	var i int
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		tb.Allow(ctx, keys[i%len(keys)])
-		i++
 	}
 }
 
@@ -88,7 +86,7 @@ func BenchmarkFixedWindow_Allow(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		fw.Allow(ctx, "bench-user")
 	}
 }
@@ -108,7 +106,7 @@ func BenchmarkSlidingWindow_Allow(b *testing.B) {
 
 	b.ResetTimer()
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		sw.Allow(ctx, "bench-user")
 	}
 }
