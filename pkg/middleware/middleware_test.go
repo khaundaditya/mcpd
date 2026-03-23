@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mcp-framework/mcpd/pkg/middleware"
+	"github.com/khaundaditya/mcpd/pkg/middleware"
 )
 
 // --- Chain Tests ---

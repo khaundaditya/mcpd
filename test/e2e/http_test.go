@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ─── HTTP Transport E2E Tests ───────────────────────────────────────────────

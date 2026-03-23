@@ -22,15 +22,15 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/plugin"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/server"
-	"github.com/mcp-framework/mcpd/pkg/transport"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/plugin"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/server"
+	"github.com/khaundaditya/mcpd/pkg/transport"
 
 	// Import the weather plugin — its init() calls plugin.Register().
-	_ "github.com/mcp-framework/mcpd/examples/plugin-example/weather"
+	_ "github.com/khaundaditya/mcpd/examples/plugin-example/weather"
 )
 
 func main() {

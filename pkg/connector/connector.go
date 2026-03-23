@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/resilience"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/resilience"
 )
 
 // Connector is the interface every backend integration must implement.

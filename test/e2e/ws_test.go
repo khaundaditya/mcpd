@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/server"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/server"
 )
 
 // ─── WebSocket Transport E2E Tests ──────────────────────────────────────────

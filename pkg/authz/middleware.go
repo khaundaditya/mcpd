@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/auth"
 )
 
 // MiddlewareOption configures the authorization middleware.

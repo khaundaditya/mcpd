@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 	"golang.org/x/net/websocket"
 )
 

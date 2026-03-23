@@ -3,7 +3,7 @@ package engine
 import (
 	"context"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // Resource is the interface that all MCP resources must implement.

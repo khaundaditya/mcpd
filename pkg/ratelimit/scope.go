@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/auth"
 )
 
 // ScopedLimiter wraps a Limiter with a key extraction function that derives

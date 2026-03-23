@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // AuthorizeFunc is a function that checks whether the current context permits

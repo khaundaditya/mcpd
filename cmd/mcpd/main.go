@@ -11,22 +11,22 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
-	"github.com/mcp-framework/mcpd/pkg/authz"
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/connector"
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/middleware"
-	"github.com/mcp-framework/mcpd/pkg/observability"
-	"github.com/mcp-framework/mcpd/pkg/plugin"
-	_ "github.com/mcp-framework/mcpd/pkg/plugin/example" // register built-in example plugins
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/ratelimit"
-	"github.com/mcp-framework/mcpd/pkg/resilience"
-	"github.com/mcp-framework/mcpd/pkg/sandbox"
-	"github.com/mcp-framework/mcpd/pkg/server"
-	"github.com/mcp-framework/mcpd/pkg/tenant"
-	"github.com/mcp-framework/mcpd/pkg/transport"
+	"github.com/khaundaditya/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/authz"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/connector"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/middleware"
+	"github.com/khaundaditya/mcpd/pkg/observability"
+	"github.com/khaundaditya/mcpd/pkg/plugin"
+	_ "github.com/khaundaditya/mcpd/pkg/plugin/example" // register built-in example plugins
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/ratelimit"
+	"github.com/khaundaditya/mcpd/pkg/resilience"
+	"github.com/khaundaditya/mcpd/pkg/sandbox"
+	"github.com/khaundaditya/mcpd/pkg/server"
+	"github.com/khaundaditya/mcpd/pkg/tenant"
+	"github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 // version is set at build time via -ldflags.

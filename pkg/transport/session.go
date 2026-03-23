@@ -7,7 +7,7 @@ import (
 	"io"
 	"sync"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // httpSession implements Session for HTTP/SSE transport.

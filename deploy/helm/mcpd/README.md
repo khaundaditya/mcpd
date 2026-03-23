@@ -35,7 +35,7 @@ See [values.yaml](values.yaml) for all configurable parameters.
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `replicaCount` | `1` | Number of replicas |
-| `image.repository` | `ghcr.io/mcp-framework/mcpd` | Container image |
+| `image.repository` | `ghcr.io/khaundaditya/mcpd` | Container image |
 | `image.tag` | Chart appVersion | Image tag |
 | `service.type` | `ClusterIP` | Service type |
 | `service.port` | `8080` | Service port |

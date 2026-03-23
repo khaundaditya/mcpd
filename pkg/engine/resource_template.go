@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ResourceTemplate wraps a protocol.ResourceTemplate with a handler function

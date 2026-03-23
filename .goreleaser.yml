@@ -73,7 +73,7 @@ changelog:
 # Container images
 dockers:
   - image_templates:
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-amd64"
     use: buildx
     build_flag_templates:
       - "--platform=linux/amd64"
@@ -85,7 +85,7 @@ dockers:
     dockerfile: Dockerfile
 
   - image_templates:
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-arm64"
     use: buildx
     build_flag_templates:
       - "--platform=linux/arm64"
@@ -98,14 +98,14 @@ dockers:
     goarch: arm64
 
 docker_manifests:
-  - name_template: "ghcr.io/mcp-framework/mcpd:{{ .Version }}"
+  - name_template: "ghcr.io/khaundaditya/mcpd:{{ .Version }}"
     image_templates:
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
-  - name_template: "ghcr.io/mcp-framework/mcpd:latest"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-amd64"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-arm64"
+  - name_template: "ghcr.io/khaundaditya/mcpd:latest"
     image_templates:
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-amd64"
-      - "ghcr.io/mcp-framework/mcpd:{{ .Version }}-arm64"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-amd64"
+      - "ghcr.io/khaundaditya/mcpd:{{ .Version }}-arm64"
 
 # Cosign signing
 signs:
@@ -138,7 +138,7 @@ sboms:
 
 release:
   github:
-    owner: mcp-framework
+    owner: khaundaditya
     name: mcpd
   draft: false
   prerelease: auto
@@ -153,5 +153,5 @@ release:
 
     Verify container image:
     ```bash
-    cosign verify ghcr.io/mcp-framework/mcpd:{{ .Version }}
+    cosign verify ghcr.io/khaundaditya/mcpd:{{ .Version }}
     ```

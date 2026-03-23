@@ -31,7 +31,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 
 LABEL org.opencontainers.image.title="mcpd"
 LABEL org.opencontainers.image.description="Production-grade MCP Server Framework"
-LABEL org.opencontainers.image.source="https://github.com/mcp-framework/mcpd"
+LABEL org.opencontainers.image.source="https://github.com/khaundaditya/mcpd"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 
 COPY --from=builder /bin/mcpd /usr/local/bin/mcpd

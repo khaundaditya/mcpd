@@ -5,7 +5,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ResourceRegistry stores registered resources and resource templates,

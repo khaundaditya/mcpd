@@ -18,7 +18,7 @@
 |----------|-------------|
 | [API Stability](api-stability.md) | Package maturity levels, public API surface |
 | [Wire-Format Versioning](wire-format-versioning.md) | Protocol version negotiation, N + N-1 support |
-| [API Reference](https://pkg.go.dev/github.com/mcp-framework/mcpd) | Full godoc on pkg.go.dev |
+| [API Reference](https://pkg.go.dev/github.com/khaundaditya/mcpd) | Full godoc on pkg.go.dev |
 
 ## Project
 

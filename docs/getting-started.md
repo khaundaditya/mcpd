@@ -12,7 +12,7 @@ This guide walks you through building your first MCP server with mcpd.
 ### From source
 
 ```bash
-git clone https://github.com/mcp-framework/mcpd.git
+git clone https://github.com/khaundaditya/mcpd.git
 cd mcpd
 go build -o bin/mcpd ./cmd/mcpd
 ```
@@ -22,7 +22,7 @@ go build -o bin/mcpd ./cmd/mcpd
 ```bash
 mkdir my-mcp-server && cd my-mcp-server
 go mod init my-mcp-server
-go get github.com/mcp-framework/mcpd
+go get github.com/khaundaditya/mcpd
 ```
 
 ## Your First Server
@@ -41,11 +41,11 @@ import (
     "syscall"
     "time"
 
-    "github.com/mcp-framework/mcpd/pkg/config"
-    "github.com/mcp-framework/mcpd/pkg/engine"
-    "github.com/mcp-framework/mcpd/pkg/protocol"
-    "github.com/mcp-framework/mcpd/pkg/server"
-    "github.com/mcp-framework/mcpd/pkg/transport"
+    "github.com/khaundaditya/mcpd/pkg/config"
+    "github.com/khaundaditya/mcpd/pkg/engine"
+    "github.com/khaundaditya/mcpd/pkg/protocol"
+    "github.com/khaundaditya/mcpd/pkg/server"
+    "github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 func main() {

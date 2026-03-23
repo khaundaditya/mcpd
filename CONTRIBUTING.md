@@ -149,11 +149,11 @@ make coverage      # Generate coverage report
 
 ## Reporting Bugs
 
-Use the [Bug Report](https://github.com/mcp-framework/mcpd/issues/new?template=bug_report.md) template.
+Use the [Bug Report](https://github.com/khaundaditya/mcpd/issues/new?template=bug_report.md) template.
 
 ## Requesting Features
 
-Use the [Feature Request](https://github.com/mcp-framework/mcpd/issues/new?template=feature_request.md) template.
+Use the [Feature Request](https://github.com/khaundaditya/mcpd/issues/new?template=feature_request.md) template.
 
 ## Security Vulnerabilities
 
@@ -163,6 +163,6 @@ Use the [Feature Request](https://github.com/mcp-framework/mcpd/issues/new?templ
 
 ## Questions?
 
-Open a [Discussion](https://github.com/mcp-framework/mcpd/discussions) for questions, ideas, or general feedback.
+Open a [Discussion](https://github.com/khaundaditya/mcpd/discussions) for questions, ideas, or general feedback.
 
 Thank you for contributing!

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ──────────────────────────────────────────────────────────────────────────────

@@ -61,13 +61,13 @@ Build secure, scalable, enterprise-ready MCP servers that expose tools, data sou
 ### Install the binary
 
 ```bash
-go install github.com/mcp-framework/mcpd/cmd/mcpd@latest
+go install github.com/khaundaditya/mcpd/cmd/mcpd@latest
 ```
 
 ### Build from source
 
 ```bash
-git clone https://github.com/mcp-framework/mcpd.git
+git clone https://github.com/khaundaditya/mcpd.git
 cd mcpd
 make build
 ./bin/mcpd
@@ -85,11 +85,11 @@ import (
     "os/signal"
     "syscall"
 
-    "github.com/mcp-framework/mcpd/pkg/config"
-    "github.com/mcp-framework/mcpd/pkg/engine"
-    "github.com/mcp-framework/mcpd/pkg/protocol"
-    "github.com/mcp-framework/mcpd/pkg/server"
-    "github.com/mcp-framework/mcpd/pkg/transport"
+    "github.com/khaundaditya/mcpd/pkg/config"
+    "github.com/khaundaditya/mcpd/pkg/engine"
+    "github.com/khaundaditya/mcpd/pkg/protocol"
+    "github.com/khaundaditya/mcpd/pkg/server"
+    "github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 func main() {
@@ -158,7 +158,7 @@ curl -s -X POST http://localhost:8080/mcp \
 ### Docker
 
 ```bash
-docker run -p 8080:8080 ghcr.io/mcp-framework/mcpd:latest
+docker run -p 8080:8080 ghcr.io/khaundaditya/mcpd:latest
 ```
 
 ---
@@ -258,24 +258,24 @@ See [docs/architecture.md](docs/architecture.md) for the full design and request
 
 ## API Reference
 
-Full API documentation is available at [pkg.go.dev/github.com/mcp-framework/mcpd](https://pkg.go.dev/github.com/mcp-framework/mcpd).
+Full API documentation is available at [pkg.go.dev/github.com/khaundaditya/mcpd](https://pkg.go.dev/github.com/khaundaditya/mcpd).
 
 Key packages:
 
 | Package | Description |
 |---------|-------------|
-| [`pkg/protocol`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/protocol) | MCP types, JSON-RPC, message encoding, version negotiation |
-| [`pkg/server`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/server) | Server builder, lifecycle, session handling |
-| [`pkg/engine`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/engine) | Tool/Resource/Prompt registries, executor, request handlers |
-| [`pkg/transport`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/transport) | HTTP/SSE, WebSocket, stdio transports |
-| [`pkg/config`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/config) | Configuration loading, validation, hot-reload |
-| [`pkg/auth`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/auth) | JWT, API key, OAuth2, mTLS providers |
-| [`pkg/authz`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/authz) | RBAC, ABAC authorization engines |
-| [`pkg/middleware`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/middleware) | HTTP middleware chain |
-| [`pkg/ratelimit`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/ratelimit) | Rate limiting strategies and scoping |
-| [`pkg/resilience`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/resilience) | Circuit breaker, retry, bulkhead |
-| [`pkg/plugin`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/plugin) | Plugin manager and capability interfaces |
-| [`pkg/observability`](https://pkg.go.dev/github.com/mcp-framework/mcpd/pkg/observability) | Metrics, tracing, structured logging |
+| [`pkg/protocol`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/protocol) | MCP types, JSON-RPC, message encoding, version negotiation |
+| [`pkg/server`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/server) | Server builder, lifecycle, session handling |
+| [`pkg/engine`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/engine) | Tool/Resource/Prompt registries, executor, request handlers |
+| [`pkg/transport`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/transport) | HTTP/SSE, WebSocket, stdio transports |
+| [`pkg/config`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/config) | Configuration loading, validation, hot-reload |
+| [`pkg/auth`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/auth) | JWT, API key, OAuth2, mTLS providers |
+| [`pkg/authz`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/authz) | RBAC, ABAC authorization engines |
+| [`pkg/middleware`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/middleware) | HTTP middleware chain |
+| [`pkg/ratelimit`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/ratelimit) | Rate limiting strategies and scoping |
+| [`pkg/resilience`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/resilience) | Circuit breaker, retry, bulkhead |
+| [`pkg/plugin`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/plugin) | Plugin manager and capability interfaces |
+| [`pkg/observability`](https://pkg.go.dev/github.com/khaundaditya/mcpd/pkg/observability) | Metrics, tracing, structured logging |
 
 ---
 

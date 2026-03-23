@@ -1,4 +1,4 @@
-module github.com/mcp-framework/mcpd
+module github.com/khaundaditya/mcpd
 
 go 1.23.0
 

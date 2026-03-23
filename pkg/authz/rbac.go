@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/auth"
 )
 
 // RBACOption configures the RBAC engine.

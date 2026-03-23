@@ -229,7 +229,7 @@ The `memory-profile` job in CI automatically:
 Use the `internal/testutil` package:
 
 ```go
-import "github.com/mcp-framework/mcpd/internal/testutil"
+import "github.com/khaundaditya/mcpd/internal/testutil"
 
 func TestFoo(t *testing.T) {
     defer testutil.VerifyNoLeaks(t)

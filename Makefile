@@ -1,5 +1,5 @@
 # Project variables
-MODULE   := github.com/mcp-framework/mcpd
+MODULE   := github.com/khaundaditya/mcpd
 BINARY   := mcpd
 CMD_DIR  := ./cmd/mcpd
 BUILD_DIR := ./bin

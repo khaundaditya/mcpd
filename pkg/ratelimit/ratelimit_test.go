@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/auth"
 )
 
 // ═══════════════════════════════════════════════════════════════════════════════

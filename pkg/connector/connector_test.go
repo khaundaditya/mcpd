@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/mcp-framework/mcpd/pkg/resilience"
+	"github.com/khaundaditya/mcpd/pkg/resilience"
 )
 
 // ═══════════════════════════════════════════════════════════════════════════════

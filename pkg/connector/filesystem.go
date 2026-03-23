@@ -11,9 +11,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/resilience"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/resilience"
 )
 
 // FileSystemConnectorConfig configures a filesystem connector.

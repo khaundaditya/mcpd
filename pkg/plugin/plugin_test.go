@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
-	"github.com/mcp-framework/mcpd/pkg/authz"
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/authz"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ═══════════════════════════════════════════════════════════════════════════════

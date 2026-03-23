@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // ─── Builder pattern tests ──────────────────────────────────────────────────

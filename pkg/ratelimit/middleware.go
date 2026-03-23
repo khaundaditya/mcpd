@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/auth"
 )
 
 // MiddlewareOption configures the rate limiting middleware.

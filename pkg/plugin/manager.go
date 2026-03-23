@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
-	"github.com/mcp-framework/mcpd/pkg/authz"
+	"github.com/khaundaditya/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/authz"
 )
 
 // ─── Manager errors ─────────────────────────────────────────────────────────

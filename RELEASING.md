@@ -47,7 +47,7 @@ git push origin v0.1.0
 Pushing a `v*` tag triggers the [release workflow](.github/workflows/release.yml):
 
 1. **GoReleaser** builds cross-platform binaries (linux/darwin/windows × amd64/arm64)
-2. **Docker images** are built and pushed to `ghcr.io/mcp-framework/mcpd`
+2. **Docker images** are built and pushed to `ghcr.io/khaundaditya/mcpd`
 3. **Cosign** signs checksums and container image manifests
 4. **Syft** generates SPDX SBOMs for each archive
 5. **SLSA** provenance attestation is generated (Level 3)
@@ -63,12 +63,12 @@ cosign verify-blob \
   checksums.txt
 
 # Verify container image
-cosign verify ghcr.io/mcp-framework/mcpd:0.1.0
+cosign verify ghcr.io/khaundaditya/mcpd:0.1.0
 
 # Verify SLSA provenance
 slsa-verifier verify-artifact mcpd_0.1.0_linux_amd64.tar.gz \
   --provenance-path multiple.intoto.jsonl \
-  --source-uri github.com/mcp-framework/mcpd \
+  --source-uri github.com/khaundaditya/mcpd \
   --source-tag v0.1.0
 ```
 
@@ -77,14 +77,14 @@ slsa-verifier verify-artifact mcpd_0.1.0_linux_amd64.tar.gz \
 After tagging, the module becomes available on the Go module proxy:
 
 ```bash
-go get github.com/mcp-framework/mcpd@v0.1.0
+go get github.com/khaundaditya/mcpd@v0.1.0
 ```
 
-The module is indexed by [pkg.go.dev](https://pkg.go.dev/github.com/mcp-framework/mcpd) automatically. To request immediate indexation:
+The module is indexed by [pkg.go.dev](https://pkg.go.dev/github.com/khaundaditya/mcpd) automatically. To request immediate indexation:
 
 ```bash
 GOPROXY=https://proxy.golang.org GO111MODULE=on \
-  go get github.com/mcp-framework/mcpd@v0.1.0
+  go get github.com/khaundaditya/mcpd@v0.1.0
 ```
 
 ## Docker Images
@@ -93,13 +93,13 @@ Multi-arch images are published to GitHub Container Registry:
 
 ```bash
 # Specific version
-docker pull ghcr.io/mcp-framework/mcpd:0.1.0
+docker pull ghcr.io/khaundaditya/mcpd:0.1.0
 
 # Latest
-docker pull ghcr.io/mcp-framework/mcpd:latest
+docker pull ghcr.io/khaundaditya/mcpd:latest
 
 # Run
-docker run -p 8080:8080 ghcr.io/mcp-framework/mcpd:0.1.0
+docker run -p 8080:8080 ghcr.io/khaundaditya/mcpd:0.1.0
 ```
 
 Supported architectures: `linux/amd64`, `linux/arm64`.

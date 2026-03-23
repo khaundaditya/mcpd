@@ -3,7 +3,7 @@ package observability
 import (
 	"net/http"
 
-	"github.com/mcp-framework/mcpd/pkg/middleware"
+	"github.com/khaundaditya/mcpd/pkg/middleware"
 )
 
 // CorrelationMiddleware returns HTTP middleware that extracts correlation IDs

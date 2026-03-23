@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/mcp-framework/mcpd/pkg/middleware"
+	"github.com/khaundaditya/mcpd/pkg/middleware"
 )
 
 // contextKey is a private type for context keys in this package.

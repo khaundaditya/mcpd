@@ -2,7 +2,7 @@
 //
 // Import this package anonymously to register the built-in example plugins:
 //
-//	import _ "github.com/mcp-framework/mcpd/pkg/plugin/example"
+//	import _ "github.com/khaundaditya/mcpd/pkg/plugin/example"
 package example
 
 import (
@@ -14,9 +14,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/plugin"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/plugin"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 func init() {

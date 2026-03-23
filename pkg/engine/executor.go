@@ -6,8 +6,8 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/sandbox"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/sandbox"
 )
 
 // DefaultTimeout is the default per-tool execution timeout.

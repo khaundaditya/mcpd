@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // Transport defines the interface that all MCP transports must implement.

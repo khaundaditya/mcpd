@@ -75,7 +75,7 @@ Project direction, conflict resolution, community health.
 
 For architectural decisions, new major features, or breaking changes:
 
-1. Open a [Proposal issue](https://github.com/mcp-framework/mcpd/issues/new?template=proposal.md)
+1. Open a [Proposal issue](https://github.com/khaundaditya/mcpd/issues/new?template=proposal.md)
 2. Discussion period: minimum 1 week
 3. Maintainers seek consensus
 4. If consensus cannot be reached, Lead makes the final call

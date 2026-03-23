@@ -16,7 +16,7 @@ After v1.0, we will support the latest minor release and the previous minor rele
 
 ### How to Report
 
-1. **GitHub Security Advisories (preferred):** Use [GitHub's private vulnerability reporting](https://github.com/mcp-framework/mcpd/security/advisories/new)
+1. **GitHub Security Advisories (preferred):** Use [GitHub's private vulnerability reporting](https://github.com/khaundaditya/mcpd/security/advisories/new)
 2. **Email:** Send details to **security@mcp-framework.dev**
 
 ### What to Include
@@ -56,4 +56,4 @@ We appreciate responsible disclosure and will credit reporters in our security a
 - Enable authentication and authorization
 - Follow the [Security Hardening Guide](docs/security.md)
 - Regularly update dependencies
-- Monitor the [GitHub Security Advisories](https://github.com/mcp-framework/mcpd/security/advisories) feed
+- Monitor the [GitHub Security Advisories](https://github.com/khaundaditya/mcpd/security/advisories) feed

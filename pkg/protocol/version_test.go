@@ -3,7 +3,7 @@ package protocol_test
 import (
 	"testing"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 func TestLatestVersion(t *testing.T) {

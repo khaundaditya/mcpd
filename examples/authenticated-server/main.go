@@ -26,15 +26,15 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/auth"
-	"github.com/mcp-framework/mcpd/pkg/authz"
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/middleware"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/ratelimit"
-	"github.com/mcp-framework/mcpd/pkg/server"
-	"github.com/mcp-framework/mcpd/pkg/transport"
+	"github.com/khaundaditya/mcpd/pkg/auth"
+	"github.com/khaundaditya/mcpd/pkg/authz"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/middleware"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/ratelimit"
+	"github.com/khaundaditya/mcpd/pkg/server"
+	"github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 // jwtSecret is the HS256 signing key for this example.

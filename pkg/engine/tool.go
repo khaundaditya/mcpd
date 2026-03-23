@@ -3,7 +3,7 @@ package engine
 import (
 	"context"
 
-	"github.com/mcp-framework/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
 )
 
 // Tool is the interface that all MCP tools must implement.

@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/transport"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 // State represents the server lifecycle state.

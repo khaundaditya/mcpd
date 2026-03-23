@@ -11,9 +11,9 @@ keywords:
   - llm
   - tools
 maintainers:
-  - name: mcp-framework
-    url: https://github.com/mcp-framework
-home: https://github.com/mcp-framework/mcpd
+  - name: khaundaditya
+    url: https://github.com/khaundaditya
+home: https://github.com/khaundaditya/mcpd
 sources:
-  - https://github.com/mcp-framework/mcpd
+  - https://github.com/khaundaditya/mcpd
 icon: ""

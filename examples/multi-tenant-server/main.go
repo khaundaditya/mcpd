@@ -21,12 +21,12 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mcp-framework/mcpd/pkg/config"
-	"github.com/mcp-framework/mcpd/pkg/engine"
-	"github.com/mcp-framework/mcpd/pkg/protocol"
-	"github.com/mcp-framework/mcpd/pkg/server"
-	"github.com/mcp-framework/mcpd/pkg/tenant"
-	"github.com/mcp-framework/mcpd/pkg/transport"
+	"github.com/khaundaditya/mcpd/pkg/config"
+	"github.com/khaundaditya/mcpd/pkg/engine"
+	"github.com/khaundaditya/mcpd/pkg/protocol"
+	"github.com/khaundaditya/mcpd/pkg/server"
+	"github.com/khaundaditya/mcpd/pkg/tenant"
+	"github.com/khaundaditya/mcpd/pkg/transport"
 )
 
 func main() {
