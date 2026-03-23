@@ -190,7 +190,7 @@ func (m *Manager) Init(ctx context.Context) error {
 		if m.initTimeout > 0 {
 			var cancel context.CancelFunc
 			initCtx, cancel = context.WithTimeout(ctx, m.initTimeout)
-			defer cancel()
+			defer cancel() //nolint:gocritic // deferInLoop: cancel must run; each is idempotent
 		}
 
 		m.logger.Info("initializing plugin",
@@ -201,7 +201,7 @@ func (m *Manager) Init(ctx context.Context) error {
 
 		if err := p.Init(initCtx, pctx); err != nil {
 			// Shut down already-initialized plugins in reverse order.
-			m.closePlugins(initialized)
+			_ = m.closePlugins(initialized)
 			return fmt.Errorf("plugin %q init failed: %w", name, err)
 		}
 
@@ -214,7 +214,7 @@ func (m *Manager) Init(ctx context.Context) error {
 			tools := tp.Tools()
 			for _, t := range tools {
 				if err := m.services.ToolRegistry.Register(t); err != nil {
-					m.closePlugins(initialized)
+					_ = m.closePlugins(initialized)
 					return fmt.Errorf("plugin %q: register tool %q: %w", name, t.Definition().Name, err)
 				}
 				m.logger.Info("registered plugin tool",
@@ -229,7 +229,7 @@ func (m *Manager) Init(ctx context.Context) error {
 			resources := rp.Resources()
 			for _, r := range resources {
 				if err := m.services.ResourceRegistry.Register(r); err != nil {
-					m.closePlugins(initialized)
+					_ = m.closePlugins(initialized)
 					return fmt.Errorf("plugin %q: register resource %q: %w", name, r.Definition().URI, err)
 				}
 				m.logger.Info("registered plugin resource",
@@ -244,7 +244,7 @@ func (m *Manager) Init(ctx context.Context) error {
 			prompts := pp.Prompts()
 			for _, pr := range prompts {
 				if err := m.services.PromptRegistry.Register(pr); err != nil {
-					m.closePlugins(initialized)
+					_ = m.closePlugins(initialized)
 					return fmt.Errorf("plugin %q: register prompt %q: %w", name, pr.Definition().Name, err)
 				}
 				m.logger.Info("registered plugin prompt",

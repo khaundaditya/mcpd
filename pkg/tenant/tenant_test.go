@@ -452,7 +452,7 @@ func TestQuota_Concurrent(t *testing.T) {
 			for j := 0; j < 10; j++ {
 				q.Allow(context.Background(), tid)
 			}
-		}("tenant-" + string(rune('A' + i%10)))
+		}("tenant-" + string(rune('A'+i%10)))
 	}
 	wg.Wait()
 }

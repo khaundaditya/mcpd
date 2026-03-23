@@ -290,13 +290,13 @@ func TestCallToolResult_WireFormat(t *testing.T) {
 
 func TestErrorCodes_Stable(t *testing.T) {
 	codes := map[string]int{
-		"ParseError":        protocol.CodeParseError,
-		"InvalidRequest":    protocol.CodeInvalidRequest,
-		"MethodNotFound":    protocol.CodeMethodNotFound,
-		"InvalidParams":     protocol.CodeInvalidParams,
-		"InternalError":     protocol.CodeInternalError,
-		"RequestCancelled":  protocol.CodeRequestCancelled,
-		"ContentTooLarge":   protocol.CodeContentTooLarge,
+		"ParseError":       protocol.CodeParseError,
+		"InvalidRequest":   protocol.CodeInvalidRequest,
+		"MethodNotFound":   protocol.CodeMethodNotFound,
+		"InvalidParams":    protocol.CodeInvalidParams,
+		"InternalError":    protocol.CodeInternalError,
+		"RequestCancelled": protocol.CodeRequestCancelled,
+		"ContentTooLarge":  protocol.CodeContentTooLarge,
 	}
 
 	expected := map[string]int{
@@ -320,14 +320,14 @@ func TestErrorCodes_Stable(t *testing.T) {
 
 func TestMethodConstants_Stable(t *testing.T) {
 	methods := map[string]string{
-		"initialize":               protocol.MethodInitialize,
-		"ping":                     protocol.MethodPing,
-		"tools/list":               protocol.MethodToolsList,
-		"tools/call":               protocol.MethodToolsCall,
-		"resources/list":           protocol.MethodResourcesList,
-		"resources/read":           protocol.MethodResourcesRead,
-		"prompts/list":             protocol.MethodPromptsList,
-		"prompts/get":              protocol.MethodPromptsGet,
+		"initialize":                protocol.MethodInitialize,
+		"ping":                      protocol.MethodPing,
+		"tools/list":                protocol.MethodToolsList,
+		"tools/call":                protocol.MethodToolsCall,
+		"resources/list":            protocol.MethodResourcesList,
+		"resources/read":            protocol.MethodResourcesRead,
+		"prompts/list":              protocol.MethodPromptsList,
+		"prompts/get":               protocol.MethodPromptsGet,
 		"notifications/initialized": protocol.MethodInitialized,
 	}
 

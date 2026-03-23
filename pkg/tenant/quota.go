@@ -56,7 +56,7 @@ func NewQuota(cfg QuotaConfig) *Quota {
 	return &Quota{
 		tenants: make(map[string]*tenantQuota),
 		config:  cfg,
-		resetFn: func() time.Time { return time.Now() },
+		resetFn: time.Now,
 	}
 }
 

@@ -83,12 +83,12 @@ func (t *noopTracer) StartSpan(ctx context.Context, name string, _ ...SpanOption
 
 type noopSpan struct{}
 
-func (s *noopSpan) End()                                         {}
-func (s *noopSpan) SetAttribute(_ string, _ any)                 {}
-func (s *noopSpan) SetStatus(_ SpanStatus, _ string)             {}
-func (s *noopSpan) RecordError(_ error)                          {}
-func (s *noopSpan) TraceID() string                              { return "" }
-func (s *noopSpan) SpanID() string                               { return "" }
+func (s *noopSpan) End()                             {}
+func (s *noopSpan) SetAttribute(_ string, _ any)     {}
+func (s *noopSpan) SetStatus(_ SpanStatus, _ string) {}
+func (s *noopSpan) RecordError(_ error)              {}
+func (s *noopSpan) TraceID() string                  { return "" }
+func (s *noopSpan) SpanID() string                   { return "" }
 
 // ─── Simple in-process tracer (for dev/testing) ─────────────────────────────
 

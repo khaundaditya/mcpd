@@ -125,11 +125,8 @@ func runLoadTest(target string, duration time.Duration, concurrency int) *LoadTe
 				if err != nil {
 					totalErrors.Add(1)
 				}
-				if v, ok := statusCodes.LoadOrStore(statusCode, new(atomic.Int64)); ok {
-					v.(*atomic.Int64).Add(1)
-				} else {
-					v.(*atomic.Int64).Add(1)
-				}
+				v, _ := statusCodes.LoadOrStore(statusCode, new(atomic.Int64))
+				v.(*atomic.Int64).Add(1)
 			}
 		}(i)
 	}

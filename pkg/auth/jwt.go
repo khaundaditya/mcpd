@@ -102,7 +102,7 @@ func (p *JWTProvider) Authenticate(ctx context.Context, creds Credentials) (*Ide
 	}
 
 	var header jwtHeader
-	if err := json.Unmarshal(headerJSON, &header); err != nil {
+	if unmarshalErr := json.Unmarshal(headerJSON, &header); unmarshalErr != nil {
 		return nil, fmt.Errorf("%w: invalid JWT header", ErrInvalidCredentials)
 	}
 

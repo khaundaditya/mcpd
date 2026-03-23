@@ -26,7 +26,7 @@ func Recovery() Middleware {
 					// (error information is in the JSON body, not the HTTP status).
 					w.Header().Set("Content-Type", "application/json")
 					w.WriteHeader(http.StatusOK)
-					w.Write([]byte(`{"jsonrpc":"2.0","id":null,"error":{"code":-32603,"message":"Internal server error"}}`))
+					_, _ = w.Write([]byte(`{"jsonrpc":"2.0","id":null,"error":{"code":-32603,"message":"Internal server error"}}`))
 				}
 			}()
 			next.ServeHTTP(w, r)

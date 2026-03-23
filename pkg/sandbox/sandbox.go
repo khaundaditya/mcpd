@@ -434,17 +434,6 @@ func matchHost(host string, patterns []string) bool {
 	return false
 }
 
-func matchPath(path string, prefixes []string) bool {
-	normalized := strings.ToLower(filepath.Clean(path))
-	for _, prefix := range prefixes {
-		p := strings.ToLower(filepath.Clean(prefix))
-		if normalized == p || strings.HasPrefix(normalized, p+string(filepath.Separator)) {
-			return true
-		}
-	}
-	return false
-}
-
 // matchPathAbs matches an already-absolute normalized path against prefixes,
 // resolving each prefix to absolute form first.
 func matchPathAbs(absPath string, prefixes []string) bool {

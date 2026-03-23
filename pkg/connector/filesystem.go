@@ -182,9 +182,9 @@ func (t *fsReadTool) Execute(ctx context.Context, args map[string]any) (*protoco
 	}
 
 	doRead := func(_ context.Context) error {
-		info, err := os.Stat(abs)
-		if err != nil {
-			return err
+		info, statErr := os.Stat(abs)
+		if statErr != nil {
+			return statErr
 		}
 		if info.IsDir() {
 			return fmt.Errorf("path is a directory, not a file: %s", path)
@@ -196,12 +196,12 @@ func (t *fsReadTool) Execute(ctx context.Context, args map[string]any) (*protoco
 	}
 
 	if t.connector.cfg.Resilience != nil {
-		if err := t.connector.cfg.Resilience.Execute(ctx, doRead); err != nil {
-			return engine.ErrorResult(err.Error()), nil
+		if resErr := t.connector.cfg.Resilience.Execute(ctx, doRead); resErr != nil {
+			return engine.ErrorResult(resErr.Error()), nil
 		}
 	} else {
-		if err := doRead(ctx); err != nil {
-			return engine.ErrorResult(err.Error()), nil
+		if readErr := doRead(ctx); readErr != nil {
+			return engine.ErrorResult(readErr.Error()), nil
 		}
 	}
 

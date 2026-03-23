@@ -85,13 +85,13 @@ func (c *CircuitBreakerConfig) setDefaults() {
 type CircuitBreaker struct {
 	cfg CircuitBreakerConfig
 
-	mu               sync.Mutex
-	state            CircuitState
-	failures         int
-	successes        int
-	lastFailureTime  time.Time
-	halfOpenAllowed  atomic.Bool
-	totalTrips       int64 // for metrics
+	mu              sync.Mutex
+	state           CircuitState
+	failures        int
+	successes       int
+	lastFailureTime time.Time
+	halfOpenAllowed atomic.Bool
+	totalTrips      int64 // for metrics
 }
 
 // NewCircuitBreaker creates a new CircuitBreaker with the given config.

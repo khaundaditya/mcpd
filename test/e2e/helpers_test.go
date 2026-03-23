@@ -267,6 +267,7 @@ func requireResult(t testing.TB, raw json.RawMessage) json.RawMessage {
 	}
 	if result == nil {
 		t.Fatal("response has no result")
+		return nil // unreachable; satisfies staticcheck SA5011
 	}
 	return *result
 }

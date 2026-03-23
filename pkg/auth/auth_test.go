@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"bytes"
 	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
@@ -1190,7 +1191,7 @@ func TestBase64URLHelpers(t *testing.T) {
 	if err != nil {
 		t.Fatalf("decode error: %v", err)
 	}
-	if string(decoded) != string(data) {
+	if !bytes.Equal(decoded, data) {
 		t.Errorf("round-trip failed: got %q", decoded)
 	}
 }

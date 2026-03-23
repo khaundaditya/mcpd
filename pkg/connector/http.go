@@ -216,15 +216,15 @@ func (t *httpRequestTool) Execute(ctx context.Context, args map[string]any) (*pr
 
 		// Auth header from credential store.
 		if t.connector.cfg.AuthHeader != "" && t.connector.cfg.Credentials != nil {
-			cred, err := t.connector.cfg.Credentials.Get(t.connector.cfg.AuthCredentialKey)
-			if err == nil {
+			cred, credErr := t.connector.cfg.Credentials.Get(t.connector.cfg.AuthCredentialKey)
+			if credErr == nil {
 				req.Header.Set(t.connector.cfg.AuthHeader, cred)
 			}
 		}
 
-		resp, err := t.connector.client.Do(req)
-		if err != nil {
-			return err
+		resp, doErr := t.connector.client.Do(req)
+		if doErr != nil {
+			return doErr
 		}
 		defer resp.Body.Close()
 

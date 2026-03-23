@@ -45,7 +45,7 @@ func parse(data []byte, source string) (*Config, error) {
 	// Try JSON first (since valid JSON is also valid YAML, but YAML
 	// may not be valid JSON).
 	trimmed := strings.TrimSpace(expanded)
-	if len(trimmed) > 0 && trimmed[0] == '{' {
+	if trimmed != "" && trimmed[0] == '{' {
 		if err := json.Unmarshal([]byte(expanded), cfg); err != nil {
 			return nil, fmt.Errorf("config: parse JSON from %s: %w", source, err)
 		}

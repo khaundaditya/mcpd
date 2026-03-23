@@ -444,35 +444,35 @@ func (s *Server) handleRequest(ctx context.Context, sess transport.Session, msg 
 		// Check if it's already a protocol error
 		if pe, ok := err.(*protocol.Error); ok {
 			resp := protocol.NewErrorResponse(req.ID, pe.Code, pe.Message, pe.Data)
-			if err := sess.Send(ctx, resp); err != nil {
-				logger.Error("send error", "error", err)
+			if sendErr := sess.Send(ctx, resp); sendErr != nil {
+				logger.Error("send error", "error", sendErr)
 			}
 			return
 		}
 		// Sanitize: do NOT send raw internal error messages to clients.
 		logger.Error("handler error", "error", err)
 		resp := protocol.NewErrorResponse(req.ID, protocol.CodeInternalError, "internal server error", nil)
-		if err := sess.Send(ctx, resp); err != nil {
-			logger.Error("send error", "error", err)
+		if sendErr := sess.Send(ctx, resp); sendErr != nil {
+			logger.Error("send error", "error", sendErr)
 		}
 		return
 	}
 
-	resp, err := protocol.NewResponse(req.ID, result)
-	if err != nil {
-		resp := protocol.NewErrorResponse(req.ID, protocol.CodeInternalError, "failed to marshal result", nil)
-		if err := sess.Send(ctx, resp); err != nil {
-			logger.Error("send error", "error", err)
+	resp, marshalErr := protocol.NewResponse(req.ID, result)
+	if marshalErr != nil {
+		errResp := protocol.NewErrorResponse(req.ID, protocol.CodeInternalError, "failed to marshal result", nil)
+		if sendErr := sess.Send(ctx, errResp); sendErr != nil {
+			logger.Error("send error", "error", sendErr)
 		}
 		return
 	}
 
-	if err := sess.Send(ctx, resp); err != nil {
-		logger.Error("send error", "error", err)
+	if sendErr := sess.Send(ctx, resp); sendErr != nil {
+		logger.Error("send error", "error", sendErr)
 	}
 }
 
-func (s *Server) handleNotification(ctx context.Context, sess transport.Session, msg protocol.Message, initialized *bool) {
+func (s *Server) handleNotification(_ context.Context, sess transport.Session, msg protocol.Message, _ *bool) {
 	notif := msg.Notification
 	logger := slog.With("session_id", sess.ID(), "method", notif.Method)
 
@@ -493,7 +493,7 @@ func (s *Server) handleInitialize(ctx context.Context, sess transport.Session, r
 	if req.Params != nil {
 		if err := json.Unmarshal(*req.Params, &params); err != nil {
 			resp := protocol.NewErrorResponse(req.ID, protocol.CodeInvalidParams, "invalid initialize params", nil)
-			sess.Send(ctx, resp)
+			_ = sess.Send(ctx, resp)
 			return
 		}
 	}
@@ -514,8 +514,8 @@ func (s *Server) handleInitialize(ctx context.Context, sess transport.Session, r
 
 	resp, err := protocol.NewResponse(req.ID, result)
 	if err != nil {
-		resp := protocol.NewErrorResponse(req.ID, protocol.CodeInternalError, "failed to marshal initialize result", nil)
-		sess.Send(ctx, resp)
+		errResp := protocol.NewErrorResponse(req.ID, protocol.CodeInternalError, "failed to marshal initialize result", nil)
+		_ = sess.Send(ctx, errResp)
 		return
 	}
 

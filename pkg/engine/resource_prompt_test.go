@@ -313,7 +313,9 @@ func TestResourceRegistry_Template_Duplicate(t *testing.T) {
 	reg := NewResourceRegistry()
 	tmpl := &ResourceTemplate{
 		Template: protocol.ResourceTemplate{URITemplate: "file:///{path}"},
-		Handler:  func(ctx context.Context, uri string, vars map[string]string) (*protocol.ReadResourceResult, error) { return nil, nil },
+		Handler: func(ctx context.Context, uri string, vars map[string]string) (*protocol.ReadResourceResult, error) {
+			return nil, nil
+		},
 	}
 	reg.MustRegisterTemplate(tmpl)
 
@@ -327,7 +329,9 @@ func TestResourceRegistry_Template_Unregister(t *testing.T) {
 	reg := NewResourceRegistry()
 	tmpl := &ResourceTemplate{
 		Template: protocol.ResourceTemplate{URITemplate: "file:///{path}"},
-		Handler:  func(ctx context.Context, uri string, vars map[string]string) (*protocol.ReadResourceResult, error) { return nil, nil },
+		Handler: func(ctx context.Context, uri string, vars map[string]string) (*protocol.ReadResourceResult, error) {
+			return nil, nil
+		},
 	}
 	reg.MustRegisterTemplate(tmpl)
 

@@ -708,7 +708,7 @@ func TestPolicySandbox_Integration_ResourceTracking(t *testing.T) {
 	err := sb.Execute(context.Background(), func(ctx context.Context) error {
 		pol := PolicyFromContext(ctx)
 		tracker := NewResourceTracker(pol)
-		ctx = WithTracker(ctx, tracker)
+		_ = WithTracker(ctx, tracker)
 
 		// Under limit.
 		if err := tracker.TrackOutput(50); err != nil {

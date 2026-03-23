@@ -16,12 +16,11 @@ import (
 type MiddlewareOption func(*middlewareConfig)
 
 type middlewareConfig struct {
-	skipPaths   map[string]bool
-	keyFunc     KeyFunc
-	scope       Scope
-	onLimited   func(w http.ResponseWriter, r *http.Request, result Result)
-	extractIP   bool
-	extractTool bool // not used at HTTP level; tool is extracted at MCP handler level
+	skipPaths map[string]bool
+	keyFunc   KeyFunc
+	scope     Scope
+	onLimited func(w http.ResponseWriter, r *http.Request, result Result)
+	extractIP bool
 }
 
 // SkipPaths configures paths that bypass rate limiting.
@@ -224,10 +223,10 @@ func splitCSV(s string) []string {
 
 // trimSpace trims ASCII whitespace (avoids strings import for a trivial helper).
 func trimSpace(s string) string {
-	for len(s) > 0 && (s[0] == ' ' || s[0] == '\t') {
+	for s != "" && (s[0] == ' ' || s[0] == '\t') {
 		s = s[1:]
 	}
-	for len(s) > 0 && (s[len(s)-1] == ' ' || s[len(s)-1] == '\t') {
+	for s != "" && (s[len(s)-1] == ' ' || s[len(s)-1] == '\t') {
 		s = s[:len(s)-1]
 	}
 	return s

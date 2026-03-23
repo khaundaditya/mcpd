@@ -145,12 +145,12 @@ func run(ctx context.Context) error {
 
 	// ── Per-tenant quotas ───────────────────────────────────────────────
 	quota := tenant.NewQuota(tenant.QuotaConfig{
-		MaxCallsPerWindow: 100,      // default: 100 calls per window
+		MaxCallsPerWindow: 100,       // default: 100 calls per window
 		Window:            time.Hour, // per hour
 		TenantOverrides: map[string]tenant.TenantQuotaOverride{
 			"acme": {
-				MaxCallsPerWindow:   500,  // premium tenant gets 500/hr
-				RateLimitMultiplier: 2.0,  // 2x rate limit budget
+				MaxCallsPerWindow:   500, // premium tenant gets 500/hr
+				RateLimitMultiplier: 2.0, // 2x rate limit budget
 			},
 			"restricted": {
 				MaxCallsPerWindow:   10, // restricted tenant: 10/hr

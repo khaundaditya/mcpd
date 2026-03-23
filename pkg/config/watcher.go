@@ -46,8 +46,8 @@ func NewWatcher(path string, cb ChangeCallback, opts ...WatcherOption) (*Watcher
 	}
 
 	// Verify the file exists before starting the watcher.
-	if _, err := os.Stat(absPath); err != nil {
-		return nil, err
+	if _, statErr := os.Stat(absPath); statErr != nil {
+		return nil, statErr
 	}
 
 	fsw, err := fsnotify.NewWatcher()
