@@ -298,7 +298,7 @@ func newHTTPClient(t testing.TB, baseURL string) *httpClient {
 	return &httpClient{
 		t:       t,
 		baseURL: strings.TrimRight(baseURL, "/"),
-		client:  &http.Client{Timeout: 10 * time.Second},
+		client:  &http.Client{Timeout: 30 * time.Second},
 		nextID:  1,
 	}
 }

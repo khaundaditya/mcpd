@@ -1,7 +1,7 @@
 # Binaries
 bin/
-mcpd
-mcpd.exe
+/mcpd
+/mcpd.exe
 
 # Test output
 coverage.out

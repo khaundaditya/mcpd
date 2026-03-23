@@ -1,0 +1,19 @@
+apiVersion: v2
+name: mcpd
+description: Production-grade MCP Server Framework for Go
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - mcp
+  - model-context-protocol
+  - ai
+  - llm
+  - tools
+maintainers:
+  - name: mcp-framework
+    url: https://github.com/mcp-framework
+home: https://github.com/mcp-framework/mcpd
+sources:
+  - https://github.com/mcp-framework/mcpd
+icon: ""
